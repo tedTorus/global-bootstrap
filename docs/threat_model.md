@@ -34,6 +34,8 @@ a behavior change, applied by hand with `tofu apply`.
 | Plan role reads plaintext state | `encryption {}` planned per consumer (GB-D7) | Not wired for any project yet |
 | Cross-repo literal drift (collection, budget, role path) | Documented in `infra/project_policies.tf` | Surfaces as AccessDenied at apply, not at plan |
 
+| `scan` Environment is absent or unprotected at apply time, allowing any branch to assume the apply role and read `/bounty-infra/*` SSM secrets | `scan` Environment's protection was confirmed before apply | GitHub auto-creates an unprotected Environment when a job references one that does not exist |
+
 ## Out of scope
 
 AWS account-level controls (SCPs, CloudTrail, break-glass), the contents of consuming repos, and
